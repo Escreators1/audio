@@ -4,6 +4,9 @@ from pydantic import BaseModel
 import edge_tts
 
 app = FastAPI()
+@app.api_route("/", methods=["GET", "HEAD"])
+async def home():
+    return {"status": "API is running"}
 API_SECRET = "mera_secret_key_123" # Security ke liye
 
 class TTSRequest(BaseModel):
